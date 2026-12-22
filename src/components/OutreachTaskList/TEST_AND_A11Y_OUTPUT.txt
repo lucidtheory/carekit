@@ -1,0 +1,30 @@
+Test + accessibility output evidence — TICKET-001 end-to-end run
+====================================================================
+Captured verbatim from `npx jest src/components/OutreachTaskList --verbose` after the
+approved merge of run-ticket-001-final (see audit chain). The four axe scans are the
+automated accessibility check output required by the assignment; the seven behaviour
+tests are the Jest/React Testing Library suite. The same suites run in CI on every push
+(.github/workflows/ci.yml) — see the verify workflow history on GitHub.
+
+PASS src/components/OutreachTaskList/OutreachTaskList.a11y.test.tsx
+  OutreachTaskList accessibility
+    ✓ has no axe violations for an overdue card (43 ms)
+    ✓ has no axe violations for a not-yet-due card (13 ms)
+    ✓ has no axe violations for a mixed, de-duplicated list (17 ms)
+    ✓ has no axe violations for the empty state (4 ms)
+
+PASS src/components/OutreachTaskList/OutreachTaskList.test.tsx
+  OutreachTaskList
+    ✓ AC1: renders exactly one card per dedupeKey (14 ms)
+    ✓ AC2: shows an Overdue badge for past-due OPEN and IN_PROGRESS tasks (1 ms)
+    ✓ AC2: does not mark a past-due task with a non-active status as overdue (1 ms)
+    ✓ AC3: shows the due date and no Overdue badge when not yet due (5 ms)
+    ✓ AC4: shows member label, kind and an action control, and never renders notes (5 ms)
+    ✓ AC5: uses list semantics and every card action is keyboard reachable and operable (13 ms)
+    ✓ AC5: the card itself is not a button (3 ms)
+
+Test Suites: 2 passed, 2 total
+Tests:       11 passed, 11 total
+Snapshots:   0 total
+Time:        0.818 s, estimated 1 s
+Ran all test suites matching /src\/components\/OutreachTaskList/i.
