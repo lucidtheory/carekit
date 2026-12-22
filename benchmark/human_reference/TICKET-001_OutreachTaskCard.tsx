@@ -1,14 +1,15 @@
 // Human-written reference implementation for TICKET-001.
 // Written directly, no generation — the benchmark baseline.
-import React from "react";
+import React, { useMemo } from "react";
 import { Card, Badge, Button } from "@ds";
 
+type TicketStatus = "OPEN" | "IN_PROGRESS" | "COMPLETED" | "CANCELLED";
 export type OutreachTask = {
   id: string;
   kind: string;
   title: string;
   dueAt: string;
-  status: "OPEN" | "IN_PROGRESS" | "COMPLETED" | "CANCELLED";
+  status: TicketStatus;
   dedupeKey: string;
   memberLabel: string;
   notes?: string | null;
@@ -26,35 +27,35 @@ function isOverdue(task: OutreachTask, now: Date): boolean {
 
 /** Queue list of outreach tasks, de-duplicated by dedupeKey, with overdue state. */
 export function OutreachTaskCardList({ tasks, now, onOpenTask }: OutreachTaskCardListProps) {
-  const seen = new Set<string>();
-  const unique = tasks.filter((t) => {
-    if (seen.has(t.dedupeKey)) return false;
-    seen.add(t.dedupeKey);
+  const seen = useMemo(() => new Set<string>(), []);
+  const unique = useMemo(() => tasks.filter((task) => {
+    if (seen.has(task.dedupeKey)) return false;
+    seen.add(task.dedupeKey);
     return true;
-  });
-  const sorted = [...unique].sort((a, b) => {
-    const ao = isOverdue(a, now) ? 0 : 1;
-    const bo = isOverdue(b, now) ? 0 : 1;
-    if (ao !== bo) return ao - bo;
+  }), [tasks, seen]);
+  const sorted = useMemo(() => [...unique].sort((a, b) => {
+    const aOverdue = isOverdue(a, now) ? 0 : 1;
+    const bOverdue = isOverdue(b, now) ? 0 : 1;
+    if (aOverdue !== bOverdue) return aOverdue - bOverdue;
     return new Date(a.dueAt).getTime() - new Date(b.dueAt).getTime();
-  });
+  }), [unique, now]);
   return (
-    <ul aria-label="Outreach queue" style={{ listStyle: "none", padding: 0, display: "grid", gap: 8 }}>
-      {sorted.map((t) => (
-        <li key={t.dedupeKey}>
-          <Card as="article" ariaLabel={`${t.kind} for ${t.memberLabel}`}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+    <ul aria-label="Outreach queue" style={Styles.list}>
+      {sorted.map((task) => (
+        <li key={task.dedupeKey}>
+          <Card as="article" ariaLabel={`${task.kind} for ${task.memberLabel}`}>
+            <div style={Styles.card}>
               <div>
-                <strong>{t.memberLabel}</strong> — {t.kind}
-                <div style={{ marginTop: 4 }}>
-                  {isOverdue(t, now) ? (
+                <strong>{task.memberLabel}</strong> — {task.kind}
+                <div style={Styles.taskInfo}>
+                  {isOverdue(task, now) ? (
                     <Badge tone="danger">Overdue</Badge>
                   ) : (
-                    <span>Due {new Date(t.dueAt).toLocaleDateString("en-US")}</span>
+                    <span>Due {new Date(task.dueAt).toLocaleDateString("en-US")}</span>
                   )}
                 </div>
               </div>
-              <Button variant="primary" onClick={() => onOpenTask?.(t)}>
+              <Button variant="primary" onClick={() => onOpenTask?.(task)}>
                 Open task
               </Button>
             </div>
@@ -64,3 +65,20 @@ export function OutreachTaskCardList({ tasks, now, onOpenTask }: OutreachTaskCar
     </ul>
   );
 }
+
+const Styles = {
+  card: {
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center",
+  },
+  taskInfo: {
+    marginTop: 4,
+  },
+  list: {
+    listStyle: "none",
+    padding: 0,
+    display: "grid",
+    gap: 8,
+  },
+};
