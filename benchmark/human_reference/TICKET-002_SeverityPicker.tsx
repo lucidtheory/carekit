@@ -1,5 +1,5 @@
 // Human-written reference implementation for TICKET-002.
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useState, useCallback } from "react";
 import { Select, Badge } from "@ds";
 
 const SEVERITIES = [
@@ -17,20 +17,23 @@ type SeverityPickerProps = {
 
 /** Controlled triage severity picker. Urgent shows a warning-tone badge, never danger. */
 export function SeverityPicker({ value, onChange }: SeverityPickerProps) {
-  const [internal, setInternal] = useState<Severity | undefined>(value);
+  const [internal, setInternal] = useState<Severity | null>(value ?? null);
   const current = value ?? internal;
   const options = useMemo(() => [...SEVERITIES], []);
+
+  const handleChange = useCallback((event: React.ChangeEvent<HTMLSelectElement>) => {
+    const next = event.target.value as Severity;
+    setInternal(next);
+    onChange?.(next);
+  }, [onChange]);
+  
   return (
     <div>
       <Select
         label="Severity"
         options={options}
         value={current ?? ""}
-        onChange={(event) => {
-          const next = event.target.value as Severity;
-          setInternal(next);
-          onChange?.(next);
-        }}
+        onChange={handleChange}
       />
       {current === "urgent" ? (
         <div style={Styles.badgeRow}>

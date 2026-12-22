@@ -2,16 +2,20 @@
 
 ## Provenance, stated plainly
 
-- **Human references** (`human_reference/`): written directly by the repo operator in
-  one pass, no generation, as the exercise baseline. They are "human-written" in the
-  literal sense, but they are not independent expert implementations — one person,
-  timeboxed, and the same person who built the pipeline. That bias is disclosed here
-  rather than hidden; a stronger future benchmark would use implementations written
-  before the corpus existed, by an engineer blind to it.
+- **Human references** (`human_reference/`): the honest process is mixed authorship,
+  described exactly as it happened. Initial one-pass drafts were written by the
+  operator's AI assistant without using the grounding pipeline, as a stand-in for a
+  human baseline. The operator then made them his own: he rewrote TICKET-001
+  substantially in his own style (memoized derivation, full-word naming, extracted
+  Styles object, reusable types) and personally edited TICKET-002 (extracted the
+  change handler, null-over-undefined state) and TICKET-003 (formatting). The fairest
+  label is **human-authored with an AI-drafted starting point** — not the independent
+  expert implementations the ideal benchmark would use, and this file says so rather
+  than claiming otherwise. A stronger future version would use implementations
+  written before the corpus existed, by an engineer blind to it.
 - **AI outputs** (`src/components/`): produced by the agent pipeline in the recorded
   runs (`run-ticket-001-final`, `run-ticket-002b`, `run-ticket-003` in the audit chain),
   approved at the human gate and merged.
-
 ## What the comparison actually showed
 
 Totals: human 29/30, AI 30/30. The honest reading is NOT "the agent beats the human":
@@ -29,8 +33,12 @@ Totals: human 29/30, AI 30/30. The honest reading is NOT "the agent beats the hu
    human gate review; the human spent one focused pass. For simple tickets the human
    path is cheaper; the copilot case rests on consistency and evidence generation,
    not raw speed.
-4. **The human tests themselves had defects** (ambiguous text queries that matched
-   select options), caught only when run. Reviewer vigilance matters in both directions.
+4. **The human side is not infallible either.** The human tests had query defects
+   (ambiguous text queries matching select options), and the human TICKET-001
+   reference carries a latent memoization defect — the dedupe Set persists across
+   renders — that its suite cannot catch because no test re-renders with changed
+   props. Both are recorded as-found in results/scores.json. Reviewer vigilance
+   matters in both directions.
 
 ## Files
 

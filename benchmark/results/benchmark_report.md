@@ -1,6 +1,6 @@
 # Benchmark report — AI-generated vs human-written reference
 
-Generated: 2026-12-22T08:47:56.439Z — mechanical checks recomputed on each run; inspection scores as recorded in results/scores.json.
+Generated: 2026-12-22T09:17:10.666Z — mechanical checks recomputed on each run; inspection scores as recorded in results/scores.json.
 
 | Ticket | Impl | DS compliance | Type safety | Test coverage | Accessibility | Security/PHI | Total /10 |
 |--------|------|---------------|-------------|---------------|---------------|--------------|-----------|

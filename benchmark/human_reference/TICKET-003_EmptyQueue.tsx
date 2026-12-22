@@ -9,7 +9,9 @@ export function EmptyQueueState() {
       <li>
         <Card as="article" ariaLabel="Queue empty">
           <Badge tone="success">Caught up</Badge>
-          <p style={Styles.message}>No open outreach tasks. New tasks will appear here as they are created.</p>
+          <p style={Styles.message}>
+            No open outreach tasks. New tasks will appear here as they are created.
+          </p>
         </Card>
       </li>
     </ul>

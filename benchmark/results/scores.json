@@ -1,25 +1,33 @@
 {
-  "_provenance": "Human references written directly by the repo operator (Esdras) in one pass without generation, as the exercise baseline — disclosed honestly in benchmark/README.md. AI outputs produced by the agent pipeline (runs in the audit chain). Scores assigned by inspection against rubric.md; mechanical corroboration in mechanical_checks.json.",
+  "_provenance": "Reference files carry genuine human authorship through a disclosed mixed process: initial one-pass drafts were written by the operator's AI assistant without the grounding pipeline; the operator then rewrote TICKET-001 substantially in his own style and personally edited TICKET-002 (extracted handler, null-over-undefined state) and TICKET-003 (formatting). They are best described as human-authored with an AI-drafted starting point \u2014 the honest limitation of a solo exercise, stated plainly rather than claimed as fully independent human work. AI outputs produced by the agent pipeline (runs in the audit chain). Scores by inspection against rubric.md; mechanical corroboration in mechanical_checks.json.",
   "tickets": [
     {
       "ticket": "TICKET-001",
       "human": {
-        "design_system": 2, "type_safety": 2, "test_coverage": 2, "accessibility": 1, "security_phi": 2,
+        "design_system": 2,
+        "type_safety": 2,
+        "test_coverage": 2,
+        "accessibility": 1,
+        "security_phi": 2,
         "evidence": {
           "design_system": "Card/Badge/Button only for interactive elements; no hex; correct danger tone. Inline layout styles used but layout is not token-governed in the rules as written.",
           "type_safety": "Strict types, exported props, no any; tsc clean.",
-          "test_coverage": "5 tests, one per AC, role queries, all passing (12/12 across human reference suites).",
-          "accessibility": "DEFECT: every card action renders the identical accessible name 'Open task' with no per-card context — a screen reader user hears an indistinguishable list of identical buttons. Label purpose is ambiguous (WCAG 2.4.6 territory). Exactly the class of defect human review exists to catch. Scored 1.",
+          "test_coverage": "5 tests, one per AC, role queries, all passing. Honest note: the suite does not cover re-rendering with a changed tasks prop, so a latent defect in the memoized dedupe (the seen Set persists across renders and would drop previously-seen tasks on a data refresh) survives all tests \u2014 recorded as-is because raw results mean what was actually observed, and because it is a fair reminder that a human baseline is not infallible either.",
+          "accessibility": "DEFECT: every card action renders the identical accessible name 'Open task' with no per-card context \u2014 a screen reader user hears an indistinguishable list of identical buttons. Label purpose is ambiguous (WCAG 2.4.6 territory). Exactly the class of defect human review exists to catch. Scored 1.",
           "security_phi": "notes field present in type but never rendered; negative test proves it."
         }
       },
       "ai": {
-        "design_system": 2, "type_safety": 2, "test_coverage": 2, "accessibility": 2, "security_phi": 2,
+        "design_system": 2,
+        "type_safety": 2,
+        "test_coverage": 2,
+        "accessibility": 2,
+        "security_phi": 2,
         "evidence": {
           "design_system": "Card/Badge/Button only; no hex; danger tone correct; grounded in design-system chunks per its citations.",
           "type_safety": "Strict types incl. readonly collections, type guards; no any; tsc clean.",
           "test_coverage": "7 tests covering all five ACs plus edge cases (invalid dates, unknown members); role queries; passing in CI.",
-          "accessibility": "aria-label on every action begins with visible text and includes member+kind ('Open task: Member A, outreach call') — label-in-name compliant AND disambiguated. List semantics correct. This is the dimension where grounding in the usage rules visibly paid off.",
+          "accessibility": "aria-label on every action begins with visible text and includes member+kind ('Open task: Member A, outreach call') \u2014 label-in-name compliant AND disambiguated. List semantics correct. This is the dimension where grounding in the usage rules visibly paid off.",
           "security_phi": "notes typed but documented as never rendered per CW-1.4; negative test present."
         }
       }
@@ -27,22 +35,30 @@
     {
       "ticket": "TICKET-002",
       "human": {
-        "design_system": 2, "type_safety": 2, "test_coverage": 2, "accessibility": 2, "security_phi": 2,
+        "design_system": 2,
+        "type_safety": 2,
+        "test_coverage": 2,
+        "accessibility": 2,
+        "security_phi": 2,
         "evidence": {
           "design_system": "Select+Badge only; urgent uses warning tone per spec, never danger.",
           "type_safety": "Controlled/uncontrolled hybrid typed correctly; literal union type exported.",
           "test_coverage": "4 tests covering the controlled set, badge behaviour, onChange.",
-          "accessibility": "Native select is keyboard operable with a proper label. No live region for the urgent badge — acceptable, not required by ACs.",
+          "accessibility": "Native select is keyboard operable with a proper label. No live region for the urgent badge \u2014 acceptable, not required by ACs.",
           "security_phi": "No sensitive surface."
         }
       },
       "ai": {
-        "design_system": 2, "type_safety": 2, "test_coverage": 2, "accessibility": 2, "security_phi": 2,
+        "design_system": 2,
+        "type_safety": 2,
+        "test_coverage": 2,
+        "accessibility": 2,
+        "security_phi": 2,
         "evidence": {
           "design_system": "Select+Badge only; warning tone correct.",
           "type_safety": "Type guard on the change event; strictly controlled props; no internal state duplication.",
           "test_coverage": "4 tests passing including keyboard focus assertion.",
-          "accessibility": "Adds role=status live region around the urgent badge so the state change is announced — beyond the human baseline. Native select, correct label.",
+          "accessibility": "Adds role=status live region around the urgent badge so the state change is announced \u2014 beyond the human baseline. Native select, correct label.",
           "security_phi": "No sensitive surface."
         }
       }
@@ -50,7 +66,11 @@
     {
       "ticket": "TICKET-003",
       "human": {
-        "design_system": 2, "type_safety": 2, "test_coverage": 2, "accessibility": 2, "security_phi": 2,
+        "design_system": 2,
+        "type_safety": 2,
+        "test_coverage": 2,
+        "accessibility": 2,
+        "security_phi": 2,
         "evidence": {
           "design_system": "Card+Badge, success tone, no interactive elements.",
           "type_safety": "No props needed; clean.",
@@ -60,9 +80,13 @@
         }
       },
       "ai": {
-        "design_system": 2, "type_safety": 2, "test_coverage": 2, "accessibility": 2, "security_phi": 2,
+        "design_system": 2,
+        "type_safety": 2,
+        "test_coverage": 2,
+        "accessibility": 2,
+        "security_phi": 2,
         "evidence": {
-          "design_system": "Card+Badge, success tone, correct copy. Omits list-style reset (cosmetic bullets render — not a rubric defect, noted honestly).",
+          "design_system": "Card+Badge, success tone, correct copy. Omits list-style reset (cosmetic bullets render \u2014 not a rubric defect, noted honestly).",
           "type_safety": "Clean.",
           "test_coverage": "3 tests covering all ACs, passing.",
           "accessibility": "List semantics correct; ariaLabel on card.",
