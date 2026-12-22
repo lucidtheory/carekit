@@ -39,6 +39,7 @@ either way, though the committed reports were produced with the OpenAI embedding
 - `docs/retrieval-design.md` — chunking, embeddings, metadata schema, permission model
 - `docs/model-routing.md` — measured routing decision and its honest limits
 - `docs/incident-runbook.md` — detection, containment, blast radius, disclosure
+- `docs/audit-schema.md` — audit field mapping vs the required evidence set, honest schema-evolution notes
 - `agent/tools.mjs` + `agent/tools.manifest.md` — tool scopes and approval boundaries
 - `agent/run.mjs` — the pipeline; `agent/replay.mjs` — replay/verification
 - `audit/` — append-only hash-chained audit log + structured observability events
