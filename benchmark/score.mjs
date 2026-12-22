@@ -61,7 +61,7 @@ fs.writeFileSync(path.join(ROOT, "benchmark", "results", "mechanical_checks.json
 const lines = ["# Benchmark report — AI-generated vs human-written reference", "", `Generated: ${new Date().toISOString()} — mechanical checks recomputed on each run; inspection scores as recorded in results/scores.json.`, ""];
 const scoresPath = path.join(ROOT, "benchmark", "results", "scores.json");
 if (fs.existsSync(scoresPath)) {
-  const scores = JSON.parse(fs.readFileSync(scoresPath, "utf8"));
+  const scores = JSON.parse(fs.readFileSync(scoresPath, "utf8")).tickets;
   lines.push("| Ticket | Impl | DS compliance | Type safety | Test coverage | Accessibility | Security/PHI | Total /10 |", "|--------|------|---------------|-------------|---------------|---------------|--------------|-----------|");
   for (const s of scores) {
     for (const impl of ["human", "ai"]) {

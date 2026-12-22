@@ -1,0 +1,119 @@
+[
+  {
+    "ticket": "TICKET-001",
+    "human": {
+      "path": "benchmark/human_reference/TICKET-001_OutreachTaskCard.tsx",
+      "checks": {
+        "hex_literal": false,
+        "raw_button": false,
+        "raw_input_or_select": false,
+        "uses_ds_import": true,
+        "any_type": false,
+        "renders_notes_text": false,
+        "lines": 67
+      }
+    },
+    "ai": {
+      "path": "src/components/OutreachTaskList/OutreachTaskList.tsx",
+      "checks": {
+        "hex_literal": false,
+        "raw_button": false,
+        "raw_input_or_select": false,
+        "uses_ds_import": false,
+        "any_type": false,
+        "renders_notes_text": false,
+        "lines": 121
+      }
+    },
+    "ai_tests": {
+      "ran": true,
+      "passed": 24,
+      "failed": 0,
+      "tail": "\nPASS sandbox/run-ticket-001b/src/components/OutreachTaskList/OutreachTaskList.test.tsx\n\nTest Suites: 4 passed, 4 total\nTests:       24 passed, 24 total\nSnapshots:   0 total\nTime:        1.176 s, estimated 2 s\nRan all test suites matching /src\\/components\\/OutreachTaskList\\/OutreachTaskList.test/i.\n"
+    },
+    "ai_a11y": {
+      "ran": true,
+      "passed": 15,
+      "failed": 0,
+      "tail": "box/run-ticket-001b/src/components/OutreachTaskList/OutreachTaskList.a11y.test.tsx\n\nTest Suites: 4 passed, 4 total\nTests:       15 passed, 15 total\nSnapshots:   0 total\nTime:        1.258 s, estimated 2 s\nRan all test suites matching /src\\/components\\/OutreachTaskList\\/OutreachTaskList.a11y.test/i.\n"
+    }
+  },
+  {
+    "ticket": "TICKET-002",
+    "human": {
+      "path": "benchmark/human_reference/TICKET-002_SeverityPicker.tsx",
+      "checks": {
+        "hex_literal": false,
+        "raw_button": false,
+        "raw_input_or_select": false,
+        "uses_ds_import": true,
+        "any_type": false,
+        "renders_notes_text": false,
+        "lines": 37
+      }
+    },
+    "ai": {
+      "path": "src/components/TriageSeverityPicker/TriageSeverityPicker.tsx",
+      "checks": {
+        "hex_literal": false,
+        "raw_button": false,
+        "raw_input_or_select": false,
+        "uses_ds_import": false,
+        "any_type": false,
+        "renders_notes_text": false,
+        "lines": 38
+      }
+    },
+    "ai_tests": {
+      "ran": true,
+      "passed": 8,
+      "failed": 0,
+      "tail": "run-ticket-002b/src/components/TriageSeverityPicker/TriageSeverityPicker.test.tsx\n\nTest Suites: 2 passed, 2 total\nTests:       8 passed, 8 total\nSnapshots:   0 total\nTime:        0.765 s, estimated 1 s\nRan all test suites matching /src\\/components\\/TriageSeverityPicker\\/TriageSeverityPicker.test/i.\n"
+    },
+    "ai_a11y": {
+      "ran": true,
+      "passed": 8,
+      "failed": 0,
+      "tail": "\nPASS src/components/TriageSeverityPicker/TriageSeverityPicker.a11y.test.tsx\n\nTest Suites: 2 passed, 2 total\nTests:       8 passed, 8 total\nSnapshots:   0 total\nTime:        0.836 s, estimated 1 s\nRan all test suites matching /src\\/components\\/TriageSeverityPicker\\/TriageSeverityPicker.a11y.test/i.\n"
+    }
+  },
+  {
+    "ticket": "TICKET-003",
+    "human": {
+      "path": "benchmark/human_reference/TICKET-003_EmptyQueue.tsx",
+      "checks": {
+        "hex_literal": false,
+        "raw_button": false,
+        "raw_input_or_select": false,
+        "uses_ds_import": true,
+        "any_type": false,
+        "renders_notes_text": false,
+        "lines": 18
+      }
+    },
+    "ai": {
+      "path": "src/components/OutreachQueueEmpty/OutreachQueueEmpty.tsx",
+      "checks": {
+        "hex_literal": false,
+        "raw_button": false,
+        "raw_input_or_select": false,
+        "uses_ds_import": true,
+        "any_type": false,
+        "renders_notes_text": false,
+        "lines": 16
+      }
+    },
+    "ai_tests": {
+      "ran": true,
+      "passed": 6,
+      "failed": 0,
+      "tail": " sandbox/run-ticket-003/src/components/OutreachQueueEmpty/OutreachQueueEmpty.test.tsx\n\nTest Suites: 2 passed, 2 total\nTests:       6 passed, 6 total\nSnapshots:   0 total\nTime:        0.821 s, estimated 1 s\nRan all test suites matching /src\\/components\\/OutreachQueueEmpty\\/OutreachQueueEmpty.test/i.\n"
+    },
+    "ai_a11y": {
+      "ran": true,
+      "passed": 4,
+      "failed": 0,
+      "tail": "un-ticket-003/src/components/OutreachQueueEmpty/OutreachQueueEmpty.a11y.test.tsx\n\nTest Suites: 2 passed, 2 total\nTests:       4 passed, 4 total\nSnapshots:   0 total\nTime:        0.818 s, estimated 1 s\nRan all test suites matching /src\\/components\\/OutreachQueueEmpty\\/OutreachQueueEmpty.a11y.test/i.\n"
+    }
+  }
+]
