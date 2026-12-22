@@ -1,0 +1,29 @@
+{
+  "_readme": "Labelled query/expected-source pairs. expected_files lists file paths — a hit means any top-k result chunk comes from one of those files. Categories cover all four corpus types.",
+  "queries": [
+    { "id": "DS-01", "category": "design-system", "query": "which button variant should the main forward action use", "expected_files": ["docs/design-system/components.md"] },
+    { "id": "DS-02", "category": "design-system", "query": "what tones does the Badge component support", "expected_files": ["docs/design-system/components.md"] },
+    { "id": "DS-03", "category": "design-system", "query": "can I use hex color values directly in a component", "expected_files": ["docs/design-system/tokens.md"] },
+    { "id": "DS-04", "category": "design-system", "query": "how does TextInput announce validation errors to screen readers", "expected_files": ["docs/design-system/components.md", "src/design-system/TextInput/TextInput.tsx"] },
+    { "id": "DS-05", "category": "design-system", "query": "should I use a custom dropdown or native select for severity picker", "expected_files": ["docs/design-system/components.md", "src/design-system/Select/Select.tsx"] },
+    { "id": "DS-06", "category": "design-system", "query": "what color token pair is approved for overdue states", "expected_files": ["docs/design-system/tokens.md"] },
+    { "id": "DS-07", "category": "design-system", "query": "focus trapping escape close and focus restore in dialogs", "expected_files": ["docs/design-system/components.md", "src/design-system/Modal/Modal.tsx"] },
+    { "id": "API-01", "category": "api-contract", "query": "what fields does the Task type have", "expected_files": ["docs/api-contract.graphql"] },
+    { "id": "API-02", "category": "api-contract", "query": "how does the server prevent duplicate tasks", "expected_files": ["docs/api-contract.graphql"] },
+    { "id": "API-03", "category": "api-contract", "query": "what are the allowed task kind enum values", "expected_files": ["docs/api-contract.graphql"] },
+    { "id": "API-04", "category": "api-contract", "query": "how do I fetch the outreach queue for a coordinator", "expected_files": ["docs/api-contract.graphql"] },
+    { "id": "API-05", "category": "api-contract", "query": "which member fields contain PHI", "expected_files": ["docs/api-contract.graphql"] },
+    { "id": "API-06", "category": "api-contract", "query": "what happens when createTask hits a duplicate dedupeKey", "expected_files": ["docs/api-contract.graphql"] },
+    { "id": "CW-01", "category": "clinical-workflow", "query": "when exactly is an outreach task considered overdue", "expected_files": ["docs/clinical-workflow-spec.md"] },
+    { "id": "CW-02", "category": "clinical-workflow", "query": "what information is allowed to render on queue cards", "expected_files": ["docs/clinical-workflow-spec.md"] },
+    { "id": "CW-03", "category": "clinical-workflow", "query": "can free-text notes appear on outreach task cards", "expected_files": ["docs/clinical-workflow-spec.md"] },
+    { "id": "CW-04", "category": "clinical-workflow", "query": "should urgent triage items use danger or warning tone", "expected_files": ["docs/clinical-workflow-spec.md"] },
+    { "id": "CW-05", "category": "clinical-workflow", "query": "how is the outreach queue ordered", "expected_files": ["docs/clinical-workflow-spec.md"] },
+    { "id": "CW-06", "category": "clinical-workflow", "query": "what validation behaviour does the needs capture form require", "expected_files": ["docs/clinical-workflow-spec.md"] },
+    { "id": "CW-07", "category": "clinical-workflow", "query": "member identifying information in telemetry events policy", "expected_files": ["docs/clinical-workflow-spec.md"] },
+    { "id": "CB-01", "category": "codebase", "query": "how is the Button component implemented in source", "expected_files": ["src/design-system/Button/Button.tsx"] },
+    { "id": "CB-02", "category": "codebase", "query": "what does the design tokens typescript module export", "expected_files": ["src/design-system/tokens.ts"] },
+    { "id": "CB-03", "category": "codebase", "query": "how does the Modal component implement the focus trap selector", "expected_files": ["src/design-system/Modal/Modal.tsx"] },
+    { "id": "CB-04", "category": "codebase", "query": "synthetic member fixture records for testing", "expected_files": ["corpus/fixtures/members_synthetic.json"] }
+  ]
+}
