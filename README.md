@@ -20,7 +20,7 @@ either way, though the committed reports were produced with the OpenAI embedding
 
 | Command | What it proves |
 |---------|----------------|
-| `npm test` | design-system + merged component tests pass (vitest + React Testing Library) |
+| `npm test` | design-system + merged component tests pass (Jest + React Testing Library) |
 | `npm run typecheck` | strict TypeScript clean |
 | `npm run eval:retrieval` | retrieval quality — recall@k + citation accuracy over 23 labelled pairs, writes `eval/retrieval_eval_report.md` |
 | `npm run eval:models` | model routing comparison — real measured latency/cost/validity per stage, writes `eval/model_routing_report.md` (requires `ant` CLI sign-in; makes live paid model calls, ~$0.02) |
