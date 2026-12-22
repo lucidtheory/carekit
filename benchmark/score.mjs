@@ -9,8 +9,8 @@ import { ROOT } from "../scripts/lib.mjs";
 
 const TICKETS = [
   { id: "TICKET-001", component: "OutreachTaskList", human: "benchmark/human_reference/TICKET-001_OutreachTaskCard.tsx" },
-  { id: "TICKET-002", component: "SeverityPicker", human: "benchmark/human_reference/TICKET-002_SeverityPicker.tsx" },
-  { id: "TICKET-003", component: "EmptyQueueState", human: "benchmark/human_reference/TICKET-003_EmptyQueue.tsx" },
+  { id: "TICKET-002", component: "TriageSeverityPicker", human: "benchmark/human_reference/TICKET-002_SeverityPicker.tsx" },
+  { id: "TICKET-003", component: "OutreachQueueEmpty", human: "benchmark/human_reference/TICKET-003_EmptyQueue.tsx" },
 ];
 
 function mechanical(code) {

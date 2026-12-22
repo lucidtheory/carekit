@@ -63,3 +63,34 @@
 {"ts":"2026-12-22T08:40:55.018Z","trace_id":"run-ticket-001-final","span":"tool.run_tests","level":"info","attrs":{"filter":"sandbox/run-ticket-001-final/src/components/OutreachTaskList/OutreachTaskList.a11y.test"}}
 {"ts":"2026-12-22T08:41:10.080Z","trace_id":"run-ticket-001-final","span":"tool.write_file_to_sandbox","level":"info","attrs":{"file_path":"PR_BODY.md","bytes":3990}}
 {"ts":"2026-12-22T08:41:23.158Z","trace_id":"run-ticket-001-final","span":"run_complete","level":"info","attrs":{"outcome":"merged","cost_usd":0.0991749}}
+{"ts":"2026-12-22T08:41:44.829Z","trace_id":"run-ticket-002","span":"run_start","level":"info","attrs":{"ticket":"tickets/TICKET-002.md"}}
+{"ts":"2026-12-22T08:41:45.202Z","trace_id":"run-ticket-002","span":"tool.search_retrieval_index","level":"info","attrs":{"query":"TICKET-002 — Triage severity picker with controlled values","hits":6}}
+{"ts":"2026-12-22T08:41:45.483Z","trace_id":"run-ticket-002","span":"tool.search_retrieval_index","level":"info","attrs":{"query":"design system component usage rules for cards badges buttons","hits":6}}
+{"ts":"2026-12-22T08:41:45.680Z","trace_id":"run-ticket-002","span":"tool.search_retrieval_index","level":"info","attrs":{"query":"clinical workflow requirements for this surface","hits":6}}
+{"ts":"2026-12-22T08:41:45.681Z","trace_id":"run-ticket-002","span":"retrieval","level":"info","attrs":{"candidates":14,"redactions":0}}
+{"ts":"2026-12-22T08:42:04.519Z","trace_id":"run-ticket-002b","span":"run_start","level":"info","attrs":{"ticket":"tickets/TICKET-002.md"}}
+{"ts":"2026-12-22T08:42:04.810Z","trace_id":"run-ticket-002b","span":"tool.search_retrieval_index","level":"info","attrs":{"query":"TICKET-002 — Triage severity picker with controlled values","hits":6}}
+{"ts":"2026-12-22T08:42:05.023Z","trace_id":"run-ticket-002b","span":"tool.search_retrieval_index","level":"info","attrs":{"query":"design system component usage rules for cards badges buttons","hits":6}}
+{"ts":"2026-12-22T08:42:05.248Z","trace_id":"run-ticket-002b","span":"tool.search_retrieval_index","level":"info","attrs":{"query":"clinical workflow requirements for this surface","hits":6}}
+{"ts":"2026-12-22T08:42:05.249Z","trace_id":"run-ticket-002b","span":"retrieval","level":"info","attrs":{"candidates":14,"redactions":0}}
+{"ts":"2026-12-22T08:42:39.776Z","trace_id":"run-ticket-002b","span":"tool.write_file_to_sandbox","level":"info","attrs":{"file_path":"src/components/TriageSeverityPicker/TriageSeverityPicker.tsx","bytes":1173}}
+{"ts":"2026-12-22T08:42:39.776Z","trace_id":"run-ticket-002b","span":"tool.write_file_to_sandbox","level":"info","attrs":{"file_path":"src/components/TriageSeverityPicker/TriageSeverityPicker.test.tsx","bytes":2124}}
+{"ts":"2026-12-22T08:42:39.776Z","trace_id":"run-ticket-002b","span":"tool.write_file_to_sandbox","level":"info","attrs":{"file_path":"src/components/TriageSeverityPicker/TriageSeverityPicker.a11y.test.tsx","bytes":1378}}
+{"ts":"2026-12-22T08:42:39.777Z","trace_id":"run-ticket-002b","span":"tool.run_tests","level":"info","attrs":{"filter":"sandbox/run-ticket-002b/src/components/TriageSeverityPicker/TriageSeverityPicker.test"}}
+{"ts":"2026-12-22T08:42:41.223Z","trace_id":"run-ticket-002b","span":"tool.run_a11y_check","level":"info","attrs":{"filter":"sandbox/run-ticket-002b/src/components/TriageSeverityPicker/TriageSeverityPicker.a11y.test"}}
+{"ts":"2026-12-22T08:42:41.223Z","trace_id":"run-ticket-002b","span":"tool.run_tests","level":"info","attrs":{"filter":"sandbox/run-ticket-002b/src/components/TriageSeverityPicker/TriageSeverityPicker.a11y.test"}}
+{"ts":"2026-12-22T08:42:57.738Z","trace_id":"run-ticket-002b","span":"tool.write_file_to_sandbox","level":"info","attrs":{"file_path":"PR_BODY.md","bytes":3240}}
+{"ts":"2026-12-22T08:43:54.924Z","trace_id":"run-ticket-002b","span":"run_complete","level":"info","attrs":{"outcome":"merged","cost_usd":0.0590461}}
+{"ts":"2026-12-22T08:44:02.578Z","trace_id":"run-ticket-003","span":"run_start","level":"info","attrs":{"ticket":"tickets/TICKET-003.md"}}
+{"ts":"2026-12-22T08:44:03.119Z","trace_id":"run-ticket-003","span":"tool.search_retrieval_index","level":"info","attrs":{"query":"TICKET-003 — Empty-queue state for outreach list","hits":6}}
+{"ts":"2026-12-22T08:44:03.483Z","trace_id":"run-ticket-003","span":"tool.search_retrieval_index","level":"info","attrs":{"query":"design system component usage rules for cards badges buttons","hits":6}}
+{"ts":"2026-12-22T08:44:04.088Z","trace_id":"run-ticket-003","span":"tool.search_retrieval_index","level":"info","attrs":{"query":"clinical workflow requirements for this surface","hits":6}}
+{"ts":"2026-12-22T08:44:04.090Z","trace_id":"run-ticket-003","span":"retrieval","level":"info","attrs":{"candidates":16,"redactions":1}}
+{"ts":"2026-12-22T08:44:23.936Z","trace_id":"run-ticket-003","span":"tool.write_file_to_sandbox","level":"info","attrs":{"file_path":"src/components/OutreachQueueEmpty/OutreachQueueEmpty.tsx","bytes":419}}
+{"ts":"2026-12-22T08:44:23.936Z","trace_id":"run-ticket-003","span":"tool.write_file_to_sandbox","level":"info","attrs":{"file_path":"src/components/OutreachQueueEmpty/OutreachQueueEmpty.test.tsx","bytes":1280}}
+{"ts":"2026-12-22T08:44:23.936Z","trace_id":"run-ticket-003","span":"tool.write_file_to_sandbox","level":"info","attrs":{"file_path":"src/components/OutreachQueueEmpty/OutreachQueueEmpty.a11y.test.tsx","bytes":792}}
+{"ts":"2026-12-22T08:44:23.937Z","trace_id":"run-ticket-003","span":"tool.run_tests","level":"info","attrs":{"filter":"sandbox/run-ticket-003/src/components/OutreachQueueEmpty/OutreachQueueEmpty.test"}}
+{"ts":"2026-12-22T08:44:25.346Z","trace_id":"run-ticket-003","span":"tool.run_a11y_check","level":"info","attrs":{"filter":"sandbox/run-ticket-003/src/components/OutreachQueueEmpty/OutreachQueueEmpty.a11y.test"}}
+{"ts":"2026-12-22T08:44:25.347Z","trace_id":"run-ticket-003","span":"tool.run_tests","level":"info","attrs":{"filter":"sandbox/run-ticket-003/src/components/OutreachQueueEmpty/OutreachQueueEmpty.a11y.test"}}
+{"ts":"2026-12-22T08:44:37.922Z","trace_id":"run-ticket-003","span":"tool.write_file_to_sandbox","level":"info","attrs":{"file_path":"PR_BODY.md","bytes":3514}}
+{"ts":"2026-12-22T08:45:50.394Z","trace_id":"run-ticket-003","span":"run_complete","level":"info","attrs":{"outcome":"merged","cost_usd":0.0321815}}

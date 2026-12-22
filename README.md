@@ -22,12 +22,12 @@ either way, though the committed reports were produced with the OpenAI embedding
 |---------|----------------|
 | `npm test` | design-system + merged component tests pass (vitest + React Testing Library) |
 | `npm run typecheck` | strict TypeScript clean |
-| `npm run eval:retrieval` | retrieval quality — recall@k + citation accuracy over 23 labelled pairs, writes `eval/retrieval_report.md` |
+| `npm run eval:retrieval` | retrieval quality — recall@k + citation accuracy over 23 labelled pairs, writes `eval/retrieval_eval_report.md` |
 | `npm run eval:models` | model routing comparison — real measured latency/cost/validity per stage, writes `eval/model_routing_report.md` (requires `ant` CLI sign-in; makes live paid model calls, ~$0.02) |
 | `npm run demo:permissions` | same query, different grounded results for `engineer` vs `care-ops` — internals never reach care-ops |
 | `npm run demo:redaction` | PHI-shaped fixture content redacted before model contact |
 | `node agent/run.mjs tickets/TICKET-001.md` | full agent run: retrieve → rerank → codegen → sandbox tests → a11y → PR body → **halts at the human merge gate** |
-| `node agent/replay.mjs --run-id run-ticket-001c` | replay the recorded end-to-end run from the audit chain |
+| `node agent/replay.mjs --run-id run-ticket-001-final` | replay the recorded end-to-end run from the audit chain |
 | `node agent/replay.mjs --verify` | verify the append-only audit chain's hash integrity (also runs in CI) |
 
 ## Repository map
