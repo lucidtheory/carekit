@@ -1,0 +1,9 @@
+{
+  "_readme": "SYNTHETIC task fixtures (seed 42). Notes deliberately include PHI-shaped text to exercise redaction.",
+  "tasks": [
+    { "id": "task_101", "memberId": "mem_001", "kind": "OUTREACH", "title": "Weekly check-in call", "notes": "Spoke with Marisol Vega-Hernandez (MRN-00442813, DOB 1962-03-14) — she reports mild swelling; call back Friday at 312-555-0184.", "dueAt": "2026-12-18T15:00:00Z", "status": "OPEN", "dedupeKey": "mem_001|OUTREACH|2026-12-18", "createdBy": "coord_7", "createdAt": "2026-12-10T09:00:00Z" },
+    { "id": "task_102", "memberId": "mem_001", "kind": "OUTREACH", "title": "Weekly check-in call", "notes": null, "dueAt": "2026-12-18T15:00:00Z", "status": "OPEN", "dedupeKey": "mem_001|OUTREACH|2026-12-18", "createdBy": "coord_3", "createdAt": "2026-12-11T14:00:00Z" },
+    { "id": "task_103", "memberId": "mem_002", "kind": "MEDICATION_REVIEW", "title": "Post-discharge med reconciliation", "notes": "James Okafor, phone 773-555-0102 — daughter manages medications.", "dueAt": "2026-12-28T17:00:00Z", "status": "OPEN", "dedupeKey": "mem_002|MEDICATION_REVIEW|2026-12-28", "createdBy": "coord_7", "createdAt": "2026-12-15T10:00:00Z" },
+    { "id": "task_104", "memberId": "mem_003", "kind": "FOLLOW_UP", "title": "A1c result review", "notes": null, "dueAt": "2027-01-05T16:00:00Z", "status": "OPEN", "dedupeKey": "mem_003|FOLLOW_UP|2027-01-05", "createdBy": "coord_3", "createdAt": "2026-12-19T11:00:00Z" }
+  ]
+}

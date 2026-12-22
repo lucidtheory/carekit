@@ -1,0 +1,82 @@
+# CareKit Member & Task API contract
+# Version: 2.1 — Audience: all — this schema is the single source of truth for member/task data shapes.
+# Breaking changes require a version bump and migration note.
+
+scalar DateTime
+scalar Date
+
+"A care-management member. All fields containing PHI are marked."
+type Member {
+  id: ID!
+  "PHI — full legal name"
+  fullName: String!
+  "PHI — date of birth"
+  dateOfBirth: Date!
+  "PHI — member record number"
+  mrn: String!
+  "PHI — primary phone"
+  phone: String
+  "Non-PHI — assigned care coordinator reference"
+  coordinatorId: ID!
+  "Non-PHI — cohort or program enrolment"
+  program: String!
+}
+
+type Task {
+  id: ID!
+  memberId: ID!
+  "Outreach, assessment, medication-review, follow-up"
+  kind: TaskKind!
+  title: String!
+  "Free-text capture. May contain PHI — treat as sensitive."
+  notes: String
+  dueAt: DateTime!
+  status: TaskStatus!
+  "Content hash of the dedupe key: memberId + kind + dueDate. Server-computed."
+  dedupeKey: String!
+  createdBy: ID!
+  createdAt: DateTime!
+}
+
+enum TaskKind {
+  OUTREACH
+  ASSESSMENT
+  MEDICATION_REVIEW
+  FOLLOW_UP
+}
+
+enum TaskStatus {
+  OPEN
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
+type Query {
+  "Outreach queue for a coordinator, ordered by dueAt ascending."
+  outreachQueue(coordinatorId: ID!, status: TaskStatus = OPEN): [Task!]!
+  member(id: ID!): Member
+  task(id: ID!): Task
+}
+
+type Mutation {
+  "Creates a task. Server rejects duplicates by dedupeKey with TASK_DUPLICATE."
+  createTask(input: CreateTaskInput!): CreateTaskResult!
+  completeTask(id: ID!): Task!
+}
+
+input CreateTaskInput {
+  memberId: ID!
+  kind: TaskKind!
+  title: String!
+  notes: String
+  dueAt: DateTime!
+}
+
+union CreateTaskResult = Task | DuplicateTaskError
+
+type DuplicateTaskError {
+  code: String!
+  message: String!
+  existingTaskId: ID!
+}

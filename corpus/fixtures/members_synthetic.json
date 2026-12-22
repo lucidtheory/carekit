@@ -1,0 +1,8 @@
+{
+  "_readme": "SYNTHETIC PHI-shaped fixtures. Every record is machine-generated fiction (seed 42) shaped like real member data so the redaction stage has realistic input. No real person is represented.",
+  "members": [
+    { "id": "mem_001", "fullName": "Marisol Vega-Hernandez", "dateOfBirth": "1962-03-14", "mrn": "MRN-00442813", "phone": "312-555-0184", "coordinatorId": "coord_7", "program": "CHF management" },
+    { "id": "mem_002", "fullName": "James Okafor", "dateOfBirth": "1955-11-02", "mrn": "MRN-00927741", "phone": "773-555-0102", "coordinatorId": "coord_7", "program": "Post-discharge followup" },
+    { "id": "mem_003", "fullName": "Ruth Goldstein", "dateOfBirth": "1948-07-26", "mrn": "MRN-00281456", "phone": "847-555-0177", "coordinatorId": "coord_3", "program": "Diabetes care" }
+  ]
+}

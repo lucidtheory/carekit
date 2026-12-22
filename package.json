@@ -1,0 +1,37 @@
+{
+  "name": "carekit-copilot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CareKit Copilot — grounded, agent-driven component delivery for a regulated care-management UI",
+  "type": "module",
+  "scripts": {
+    "setup": "npm install && npm run build:index",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "build:index": "node scripts/build_index.mjs",
+    "retrieve": "node scripts/retrieve.mjs",
+    "eval:retrieval": "node eval/run_retrieval_eval.mjs",
+    "eval:models": "node eval/run_model_routing_eval.mjs",
+    "demo:permissions": "node scripts/demo_permissions.mjs",
+    "demo:redaction": "node scripts/demo_redaction.mjs",
+    "agent:run": "node agent/run.mjs",
+    "agent:replay": "node agent/replay.mjs",
+    "eval:benchmark": "node benchmark/score.mjs"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.4.8",
+    "@testing-library/react": "^16.0.1",
+    "@testing-library/user-event": "^14.5.2",
+    "@types/jest-axe": "^3.5.9",
+    "@types/react": "^18.3.5",
+    "@types/react-dom": "^18.3.0",
+    "jest-axe": "^9.0.0",
+    "jsdom": "^25.0.0",
+    "typescript": "^5.5.4",
+    "vitest": "^2.1.1"
+  }
+}
