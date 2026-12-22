@@ -56,6 +56,9 @@ that is the point of the exercise.
 
 ## Cost note
 
-Live agent runs make real (small) paid model calls — the routing eval totalled under
-$0.02 and each full ticket run costs a few cents, recorded per-run in the audit chain.
-Evaluations and demos that don't need generation run free.
+Live agent runs make real paid model calls. Honest accounting: total recorded spend for
+everything in this repo is **$0.74**, of which roughly half was pipeline-development waste
+(a schema rejection, a test-harness defect that burned one codegen call before the harness
+guard existed, and one gate-rejected run) — the waste is visible in the audit chain itself,
+which is part of the point. Steady-state cost per ticket run is $0.03–0.10 depending on
+component size. Evaluations and demos that don't need generation run free.

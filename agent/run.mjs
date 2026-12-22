@@ -28,7 +28,14 @@ const tlog = [];
 
 function timed(result, stage) {
   tlog.push({ stage, model: result.model, latency_ms: result.latency_ms, usage: result.usage, cost_usd: result.cost_usd });
-  audit("model_call", { stage, model: result.model, latency_ms: result.latency_ms, usage: result.usage, cost_usd: result.cost_usd, response_id: result.response_id });
+  // audit schema v2: prompts are recorded in full. That is safe here ONLY because the
+  // redaction stage guarantees no PHI-shaped content reaches the prompt; in a deployment
+  // with real sensitive data you would store prompt_sha256 + a controlled-store reference instead.
+  audit("model_call", {
+    schema: 2, stage, model: result.model, latency_ms: result.latency_ms, usage: result.usage,
+    cost_usd: result.cost_usd, response_id: result.response_id,
+    system_prompt: result.system_prompt, user_prompt: result.user_prompt, prompt_sha256: result.prompt_sha256,
+  });
 }
 
 console.log(`run ${run_id} — ticket ${ticketPath}`);
@@ -47,7 +54,7 @@ for (const q of retrievalQueries) {
   const { chunks, redactions } = await tools.search_retrieval_index({ query: q, k: 6 }, ctx);
   for (const c of chunks) allChunks.set(c.chunk_id, c);
   redactionEvents.push(...redactions);
-  audit("retrieval_query", { query: q, hits: chunks.map((c) => ({ chunk_id: c.chunk_id, score: c.score })) });
+  audit("retrieval_query", { query: q, hits: chunks.map((c) => ({ chunk_id: c.chunk_id, version: c.version, audience: c.audience, content_sha256: c.content_sha256, score: c.score })) });
 }
 if (redactionEvents.length) audit("phi_redaction_applied", { events: redactionEvents });
 emit({ trace_id: run_id, span: "retrieval", attrs: { candidates: allChunks.size, redactions: redactionEvents.length } });

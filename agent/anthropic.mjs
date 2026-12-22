@@ -1,6 +1,7 @@
 // Anthropic adapter via the `ant` CLI (browser-sign-in OAuth — no API key file).
 // Pattern adapted from aidoos-decision-pack/harness/providers.mjs.
 import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 
 export const PRICING = {
   "claude-haiku-5-5": { in: 0.10, out: 0.50 },
@@ -34,6 +35,8 @@ export async function callClaude({ model, system, user, schema = null, maxTokens
     return {
       ok: true, text, latency_ms: Date.now() - t0, usage,
       cost_usd: costOf(model, usage), model, response_id: parsed.id ?? null,
+      system_prompt: system, user_prompt: user,
+      prompt_sha256: createHash("sha256").update(system + "\n" + user).digest("hex"),
     };
   } catch (e) {
     return { ok: false, text: "", latency_ms: Date.now() - t0, usage: { billed_in: 0, out: 0 }, cost_usd: 0, model, error: String(e.message ?? e).slice(0, 300) };

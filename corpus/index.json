@@ -1,5 +1,5 @@
 {
-  "built_at": "2026-12-22T08:28:21.186Z",
+  "built_at": "2026-12-22T08:51:06.235Z",
   "embedding_provider": "openai:text-embedding-3-small",
   "chunk_count": 35,
   "chunks": [

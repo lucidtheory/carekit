@@ -1,6 +1,6 @@
 # Retrieval evaluation report
 
-Generated: 2026-12-22T08:29:19.395Z — eval/retrieval_queries.json (24 labelled pairs)
+Generated: 2026-12-22T08:51:02.084Z — eval/retrieval_queries.json (24 labelled pairs)
 
 ## Headline metrics
 
