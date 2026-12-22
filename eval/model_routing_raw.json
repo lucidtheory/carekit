@@ -1,0 +1,120 @@
+[
+  {
+    "stage": "rerank",
+    "model": "claude-haiku-5-5",
+    "latency_ms": 2176,
+    "cost_usd": 0.00023280000000000002,
+    "usage": {
+      "billed_in": 1443,
+      "out": 177,
+      "cached": 0
+    },
+    "ok": true,
+    "structured_valid": true,
+    "gold_selections": 1,
+    "query": "overdue outreach task card de-"
+  },
+  {
+    "stage": "rerank",
+    "model": "claude-sonnet-5-5",
+    "latency_ms": 1469,
+    "cost_usd": 0.004656,
+    "usage": {
+      "billed_in": 1443,
+      "out": 177,
+      "cached": 0
+    },
+    "ok": true,
+    "structured_valid": true,
+    "gold_selections": 1,
+    "query": "overdue outreach task card de-"
+  },
+  {
+    "stage": "rerank",
+    "model": "claude-haiku-5-5",
+    "latency_ms": 949,
+    "cost_usd": 0.0003171,
+    "usage": {
+      "billed_in": 2141,
+      "out": 206,
+      "cached": 0
+    },
+    "ok": true,
+    "structured_valid": true,
+    "gold_selections": 1,
+    "query": "design tokens approved colour "
+  },
+  {
+    "stage": "rerank",
+    "model": "claude-sonnet-5-5",
+    "latency_ms": 1470,
+    "cost_usd": 0.005742,
+    "usage": {
+      "billed_in": 2141,
+      "out": 146,
+      "cached": 0
+    },
+    "ok": true,
+    "structured_valid": true,
+    "gold_selections": 1,
+    "query": "design tokens approved colour "
+  },
+  {
+    "stage": "codegen",
+    "model": "claude-haiku-5-5",
+    "latency_ms": 2562,
+    "cost_usd": 0.0002121,
+    "usage": {
+      "billed_in": 321,
+      "out": 360,
+      "cached": 0
+    },
+    "ok": true,
+    "structured_valid": true,
+    "typechecks": true
+  },
+  {
+    "stage": "codegen",
+    "model": "claude-sonnet-5-5",
+    "latency_ms": 2448,
+    "cost_usd": 0.004522,
+    "usage": {
+      "billed_in": 321,
+      "out": 388,
+      "cached": 0
+    },
+    "ok": true,
+    "structured_valid": true,
+    "typechecks": true
+  },
+  {
+    "stage": "pr_summary",
+    "model": "claude-haiku-5-5",
+    "latency_ms": 2459,
+    "cost_usd": 0.00017140000000000002,
+    "usage": {
+      "billed_in": 284,
+      "out": 286,
+      "cached": 0
+    },
+    "ok": true,
+    "structured_valid": true,
+    "has_citations": true,
+    "has_sections": true
+  },
+  {
+    "stage": "pr_summary",
+    "model": "claude-sonnet-5-5",
+    "latency_ms": 3017,
+    "cost_usd": 0.003398,
+    "usage": {
+      "billed_in": 284,
+      "out": 283,
+      "cached": 0
+    },
+    "ok": true,
+    "structured_valid": true,
+    "has_citations": true,
+    "has_sections": true
+  }
+]

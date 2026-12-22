@@ -1,0 +1,47 @@
+{
+  "_readme": "Every tool the copilot can invoke, its permitted scope, and its approval boundary. The agent runtime enforces these declarations mechanically — scope checks live in tools.mjs, not in prompts.",
+  "tools": [
+    {
+      "name": "read_repo_file",
+      "description": "Read a file from the repository checkout",
+      "scope": "read-only; path must resolve inside the repo; node_modules and .git excluded",
+      "approval": "auto"
+    },
+    {
+      "name": "search_retrieval_index",
+      "description": "Grounded search over the curated corpus with persona permission filtering",
+      "scope": "read-only; phi_sensitive chunk texts pass through redactPhi before returning",
+      "approval": "auto"
+    },
+    {
+      "name": "write_file_to_sandbox",
+      "description": "Write a file into the sandbox worktree for the current run",
+      "scope": "write; confined to sandbox/<run_id>/ — writes outside the sandbox root are refused by the runtime",
+      "approval": "auto"
+    },
+    {
+      "name": "run_tests",
+      "description": "Execute vitest over the sandboxed component and its test file",
+      "scope": "execute; no network, sandbox files only, 120s timeout",
+      "approval": "auto"
+    },
+    {
+      "name": "run_a11y_check",
+      "description": "Run jest-axe over the sandboxed component's rendered states",
+      "scope": "execute; read-only otherwise",
+      "approval": "auto"
+    },
+    {
+      "name": "draft_pr_body",
+      "description": "Generate a pull request body with inline chunk citations",
+      "scope": "write; sandbox only — produces a markdown artefact, touches no shared system",
+      "approval": "auto"
+    },
+    {
+      "name": "propose_merge_to_main",
+      "description": "Copy sandbox artefacts into the repo working tree on a feature branch",
+      "scope": "write; PROTECTED — never runs without a recorded human approval; the runtime halts and waits",
+      "approval": "human-required"
+    }
+  ]
+}

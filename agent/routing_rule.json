@@ -1,0 +1,12 @@
+{
+  "_readme": "MEASURED — produced by eval/run_model_routing_eval.mjs, see eval/model_routing_report.md and docs/model-routing.md",
+  "rerank": {
+    "model": "claude-haiku-5-5"
+  },
+  "codegen": {
+    "model": "claude-sonnet-5-5"
+  },
+  "pr_summary": {
+    "model": "claude-haiku-5-5"
+  }
+}
