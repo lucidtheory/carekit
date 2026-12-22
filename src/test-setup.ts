@@ -1,5 +1,5 @@
-import "@testing-library/jest-dom/vitest";
-import { expect } from "vitest";
-import * as axeMatchers from "jest-axe";
+import "@testing-library/jest-dom";
+import { expect } from "@jest/globals";
+import { toHaveNoViolations } from "jest-axe";
 
-expect.extend(axeMatchers);
+expect.extend(toHaveNoViolations);

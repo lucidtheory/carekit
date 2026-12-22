@@ -51,7 +51,7 @@ export function write_file_to_sandbox({ file_path, content }, ctx) {
 export function run_tests({ filter }, ctx) {
   emit({ trace_id: ctx.run_id, span: "tool.run_tests", attrs: { filter } });
   try {
-    const out = execSync(`npx vitest run ${filter} --reporter=json 2>/dev/null`, {
+    const out = execSync(`npx jest ${filter} --testPathIgnorePatterns /node_modules/ --json 2>/dev/null`, {
       cwd: ROOT, timeout: 120_000, env: { ...process.env, CI: "1" }, encoding: "utf8",
     });
     const jsonStart = out.indexOf("{");

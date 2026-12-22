@@ -9,8 +9,9 @@
     "esModuleInterop": true,
     "skipLibCheck": true,
     "types": [
-      "vitest/globals",
-      "@testing-library/jest-dom"
+      "jest",
+      "@testing-library/jest-dom",
+      "node"
     ],
     "paths": {
       "@ds": [

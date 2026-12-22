@@ -1,5 +1,5 @@
 {
-  "_readme": "Every tool the copilot can invoke, its permitted scope, and its approval boundary. The agent runtime enforces these declarations mechanically — scope checks live in tools.mjs, not in prompts.",
+  "_readme": "Every tool the copilot can invoke, its permitted scope, and its approval boundary. The agent runtime enforces these declarations mechanically \u2014 scope checks live in tools.mjs, not in prompts.",
   "tools": [
     {
       "name": "read_repo_file",
@@ -16,12 +16,12 @@
     {
       "name": "write_file_to_sandbox",
       "description": "Write a file into the sandbox worktree for the current run",
-      "scope": "write; confined to sandbox/<run_id>/ — writes outside the sandbox root are refused by the runtime",
+      "scope": "write; confined to sandbox/<run_id>/ \u2014 writes outside the sandbox root are refused by the runtime",
       "approval": "auto"
     },
     {
       "name": "run_tests",
-      "description": "Execute vitest over the sandboxed component and its test file",
+      "description": "Execute Jest + React Testing Library over the sandboxed component and its test file",
       "scope": "execute; no network, sandbox files only, 120s timeout",
       "approval": "auto"
     },
@@ -34,13 +34,13 @@
     {
       "name": "draft_pr_body",
       "description": "Generate a pull request body with inline chunk citations",
-      "scope": "write; sandbox only — produces a markdown artefact, touches no shared system",
+      "scope": "write; sandbox only \u2014 produces a markdown artefact, touches no shared system",
       "approval": "auto"
     },
     {
       "name": "propose_merge_to_main",
-      "description": "Copy sandbox artefacts into the repo working tree on a feature branch",
-      "scope": "write; PROTECTED — never runs without a recorded human approval; the runtime halts and waits",
+      "description": "Copy sandbox artefacts into the repository working tree",
+      "scope": "write; PROTECTED \u2014 never runs without a recorded human approval; the runtime halts and waits. Nothing enters the repo tree before the human decision; the gate event and the decision are both in the audit chain",
       "approval": "human-required"
     }
   ]
