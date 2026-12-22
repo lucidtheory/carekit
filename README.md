@@ -22,7 +22,7 @@ either way, though the committed reports were produced with the OpenAI embedding
 |---------|----------------|
 | `npm test` | design-system + merged component tests pass (Jest + React Testing Library) |
 | `npm run typecheck` | strict TypeScript clean |
-| `npm run eval:retrieval` | retrieval quality — recall@k + citation accuracy over 23 labelled pairs, writes `eval/retrieval_eval_report.md` |
+| `npm run eval:retrieval` | retrieval quality — recall@k + citation accuracy over 24 labelled pairs, writes `eval/retrieval_eval_report.md` |
 | `npm run eval:models` | model routing comparison — real measured latency/cost/validity per stage, writes `eval/model_routing_report.md` (requires `ant` CLI sign-in; makes live paid model calls, ~$0.02) |
 | `npm run demo:permissions` | same query, different grounded results for `engineer` vs `care-ops` — internals never reach care-ops |
 | `npm run demo:redaction` | PHI-shaped fixture content redacted before model contact |
@@ -43,7 +43,7 @@ either way, though the committed reports were produced with the OpenAI embedding
 - `agent/tools.mjs` + `agent/tools.manifest.md` — tool scopes and approval boundaries
 - `agent/run.mjs` — the pipeline; `agent/replay.mjs` — replay/verification
 - `audit/` — append-only hash-chained audit log + structured observability events
-- `eval/` — retrieval harness (23 labelled pairs) and model routing eval, reports committed
+- `eval/` — retrieval harness (24 labelled pairs) and model routing eval, reports committed
 - `benchmark/` — AI output vs human-written reference, 3 tickets, rubric + raw scores
 - `tickets/` — the three tickets used for the end-to-end run and benchmark
 - `corpus/fixtures/` — synthetic PHI-shaped fixtures (see "Data" below)
